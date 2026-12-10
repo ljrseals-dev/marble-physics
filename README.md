@@ -80,3 +80,16 @@ MIT
 ## Master Prompt
 
 See [`docs/MASTER_PROMPT.md`](docs/MASTER_PROMPT.md) for the full autonomous-agent instruction set.
+
+
+## Domain LLM direction
+
+This repository currently trains a numeric marble-dynamics predictor, not a language model.
+The planned next step is a hybrid marble-physics assistant: adapt a small, license-verified
+pretrained language model with simulator-grounded instruction/tool-use data, while retaining
+the dynamics predictor as a separate physics world model. The assistant must call bounded local
+simulation/evaluation tools for numeric claims and must not invent physics results.
+
+See [Domain LLM Architecture and Training](docs/DOMAIN_LLM_ARCHITECTURE_AND_TRAINING.md)
+for the base-model selection, data provenance, training stages, split discipline, safety,
+evaluation gates and proposed CLI. No LLM training run or trained weights are claimed yet.
