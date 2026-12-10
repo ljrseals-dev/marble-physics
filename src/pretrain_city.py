@@ -50,6 +50,15 @@ def train(data_path, out_dir="checkpoints/city-of-the-eye", *, epochs=30,
     np.random.seed(seed)
     rows = load_records(data_path, context_items)
     groups = sorted({row[0] for row in rows})
+    scene_ids = set()
+    with Path(data_path).open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            if line.strip():
+                scene_ids.add(json.loads(line).get("scene_id"))
+                if len(scene_ids) > 1:
+                    raise ValueError("this trainer accepts one City scene per dataset file; do not mix scene revisions")
+    if len(scene_ids) != 1 or None in scene_ids:
+        raise ValueError("every record must identify the same scene_id")
     if len(groups) < 10:
         raise ValueError("at least 10 distinct episodes are required for grouped train/val/test splits")
 
