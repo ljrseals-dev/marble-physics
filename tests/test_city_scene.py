@@ -68,3 +68,19 @@ def test_scene_rejects_non_metre_units(tmp_path):
     path.write_text(json.dumps(raw))
     with pytest.raises(ValueError, match="metres"):
         CityScene.load(path)
+
+
+def test_city_generator_writes_grounded_jsonl(tmp_path):
+    from src.generate_city_dynamics import generate_city_dataset
+    from src.pretrain_city import load_records
+
+    scene_path = make_scene(tmp_path)
+    output = tmp_path / "city.jsonl"
+    count = generate_city_dataset(
+        scene_path, output, episodes=10, steps=3, seed=12,
+        force_probability=0.5, context_items=4,
+    )
+    assert count == 30
+    rows = load_records(output, context_items=4)
+    assert len(rows) == 30
+    assert {row[0] for row in rows} == set(range(10))
