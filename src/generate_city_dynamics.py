@@ -13,8 +13,10 @@ from .city_scene import CityMarbleMaze, CityScene
 def generate_city_dataset(scene_path, output_path, *, episodes=1000, steps=200,
                           seed=42, force_probability=0.25, force_scale=2.0,
                           dt=0.01, context_items=8):
-    if episodes <= 0 or steps <= 0 or not 0 <= force_probability <= 1 or force_scale < 0:
-        raise ValueError("episodes/steps must be positive; force probability in [0,1], scale non-negative")
+    if (episodes <= 0 or steps <= 0 or not np.isfinite(force_probability)
+            or not 0 <= force_probability <= 1 or not np.isfinite(force_scale)
+            or force_scale < 0 or not np.isfinite(dt) or dt <= 0):
+        raise ValueError("episodes/steps must be positive; probability in [0,1]; force scale and dt finite and valid")
     scene = CityScene.load(scene_path)
     rng = np.random.default_rng(seed)
     output = Path(output_path)
