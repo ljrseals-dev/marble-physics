@@ -171,6 +171,18 @@ class CityMarbleMaze(MarbleMaze):
         state["camera"] = dict(self.scene.camera)
         return state
 
+    def max_penetration(self) -> float:
+        penetration = super().max_penetration()
+        for rect in getattr(self, "rectangles", []):
+            low = rect.center - rect.half_extents
+            high = rect.center + rect.half_extents
+            closest = np.clip(self.marble.pos, low, high)
+            delta = self.marble.pos - closest
+            distance = float(np.linalg.norm(delta))
+            if distance < self.marble.radius:
+                penetration = max(penetration, self.marble.radius - distance)
+        return penetration
+
     def nearest_geometry_context(self, max_items: int = 8) -> np.ndarray:
         """Return nearest colliders as [dx, dy, radius] triples, zero-padded."""
         if max_items <= 0:
