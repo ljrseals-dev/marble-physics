@@ -38,8 +38,10 @@ def test_scene_import_and_fixed_geometry(tmp_path):
 def test_rectangle_collision_resolves_penetration(tmp_path):
     scene = CityScene.load(make_scene(tmp_path))
     env = CityMarbleMaze(scene, seed=1)
-    env.reset(pos=np.array([7.7, 5.0]), vel=np.array([2.0, 0.0]))
+    env.reset(pos=np.array([7.9, 5.0]), vel=np.array([2.0, 0.0]))
     assert env.marble.pos[0] <= 7.8 + 1e-6
+    assert env.marble.vel[0] < 0
+    assert env.max_penetration() < 1e-6
     assert np.isfinite(env.marble.vel).all()
 
 
