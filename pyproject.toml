@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "marble-physics-pipeline"
 version = "0.1.0"
-description = "Physics-first marble training pipeline: GeoPT-style synthetic pre-training + cost-aware post-training scheduler"
+description = "Physics-first marble training pipeline with scene-conditioned City of the Eye world model"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
@@ -21,11 +21,14 @@ dependencies = [
 [project.optional-dependencies]
 pymunk = ["pymunk>=6.0"]
 dev = ["pytest>=7.0"]
+city-training = ["safetensors>=0.4"]
 
 [project.scripts]
 marble-generate = "src.generate_dynamics:main"
 marble-pretrain = "src.pretrain:main"
 marble-posttrain = "src.posttrain_agent:main"
+marble-city-generate = "src.generate_city_dynamics:main"
+marble-city-pretrain = "src.pretrain_city:main"
 
 [tool.setuptools.packages.find]
 where = ["."]

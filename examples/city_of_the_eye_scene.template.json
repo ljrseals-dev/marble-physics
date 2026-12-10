@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "scene_id": "city-of-the-eye-export-replace-this-template",
+  "source_revision": "REPLACE_WITH_GAME_COMMIT_OR_SCENE_REVISION",
+  "units": "metres",
+  "world": {
+    "width": 80.0,
+    "height": 60.0,
+    "gravity": [0.0, -9.81],
+    "restitution": 0.82
+  },
+  "spawn": [4.0, 4.0],
+  "circle_obstacles": [
+    {
+      "id": "example_round_fountain",
+      "center": [18.0, 20.0],
+      "radius": 2.5
+    }
+  ],
+  "rectangles": [
+    {
+      "id": "example_building_footprint",
+      "center": [35.0, 28.0],
+      "half_extents": [6.0, 4.0]
+    }
+  ],
+  "camera": {
+    "profile": "human-eye",
+    "horizontal_fov_deg": 110.0,
+    "peripheral_fov_horizontal_deg": 200.0,
+    "source": "game-engine-camera-export",
+    "note": "Metadata only; this training pipeline does not ingest rendered images."
+  }
+}
