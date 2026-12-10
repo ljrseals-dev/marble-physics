@@ -1,0 +1,7 @@
+numpy>=1.24
+torch>=2.0
+matplotlib>=3.7
+tqdm>=4.66
+pyyaml>=6.0
+# Optional higher-fidelity physics backend
+# pymunk>=6.0

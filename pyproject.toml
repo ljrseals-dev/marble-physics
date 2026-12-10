@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "marble-physics-pipeline"
+version = "0.1.0"
+description = "Physics-first marble training pipeline: GeoPT-style synthetic pre-training + cost-aware post-training scheduler"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Marble Physics Contributors" }]
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.0",
+    "matplotlib>=3.7",
+    "tqdm>=4.66",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+pymunk = ["pymunk>=6.0"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+marble-generate = "src.generate_dynamics:main"
+marble-pretrain = "src.pretrain:main"
+marble-posttrain = "src.posttrain_agent:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["src*"]
