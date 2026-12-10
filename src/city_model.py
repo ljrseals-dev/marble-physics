@@ -31,3 +31,28 @@ class CityDynamicsPredictor(nn.Module):
         if state.shape[-1] != 4 or action.shape[-1] != 2:
             raise ValueError("state/action dimensions must be 4/2")
         return state + self.net(torch.cat((state, action, context), dim=-1))
+
+
+
+def load_city_model(checkpoint_dir, device="cpu"):
+    """Load a CityDynamicsPredictor from a safetensors checkpoint and JSON manifest."""
+    import json
+    from pathlib import Path
+    try:
+        from safetensors.torch import load_file
+    except ImportError as exc:
+        raise RuntimeError("install the optional training extra: pip install -e '.[city-training]'") from exc
+    root = Path(checkpoint_dir)
+    config = json.loads((root / "training_manifest.json").read_text(encoding="utf-8"))
+    if config.get("checkpoint_format") != "safetensors" or config.get("model") != "CityDynamicsPredictor":
+        raise ValueError("unsupported City model checkpoint manifest")
+    model = CityDynamicsPredictor(
+        context_items=int(config["context_items"]),
+        hidden=int(config["hidden"]),
+        n_layers=int(config["n_layers"]),
+    )
+    state = load_file(str(root / "model.safetensors"), device=device)
+    model.load_state_dict(state, strict=True)
+    model.to(device)
+    model.eval()
+    return model
