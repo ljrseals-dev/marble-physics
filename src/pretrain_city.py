@@ -6,6 +6,7 @@ steps from one trajectory leaking across train/validation/test.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -121,8 +122,15 @@ def train(data_path, out_dir="checkpoints/city-of-the-eye", *, epochs=30,
     output.mkdir(parents=True, exist_ok=True)
     save_file({key: value.detach().cpu().contiguous() for key, value in model.state_dict().items()},
               str(output / "model.safetensors"))
+    dataset_hash = hashlib.sha256()
+    with Path(data_path).open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            dataset_hash.update(block)
     config = {
         "model": "CityDynamicsPredictor",
+        "scene_id": next(iter(scene_ids)),
+        "scene_revision": next(iter(scene_revisions)),
+        "dataset_sha256": dataset_hash.hexdigest(),
         "state_dim": 4, "action_dim": 2, "context_items": context_items,
         "hidden": hidden, "n_layers": n_layers, "seed": seed,
         "data_path": str(data_path), "episode_split": "episode_id % 10: 0-7 train, 8 validation, 9 test",
