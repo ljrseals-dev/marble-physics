@@ -73,8 +73,9 @@ class CityScene:
             seen.add(oid)
             if not all(math.isfinite(float(v)) for v in center) or not math.isfinite(radius) or radius <= 0:
                 raise ValueError(f"invalid circle obstacle {oid}")
-            if not (0 <= float(center[0]) <= width and 0 <= float(center[1]) <= height):
-                raise ValueError(f"circle obstacle {oid} center is outside world")
+            if (float(center[0]) - radius < 0 or float(center[1]) - radius < 0 or
+                float(center[0]) + radius > width or float(center[1]) + radius > height):
+                raise ValueError(f"circle obstacle {oid} exceeds world bounds")
         for item in rectangles:
             oid = str(item.get("id", ""))
             center, half = item.get("center", []), item.get("half_extents", [])
