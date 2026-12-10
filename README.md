@@ -82,6 +82,24 @@ MIT
 See [`docs/MASTER_PROMPT.md`](docs/MASTER_PROMPT.md) for the full autonomous-agent instruction set.
 
 
+## City of the Eye scene-conditioned marble training
+
+The numeric world-model track now supports an explicit City of the Eye ground-plane scene export.
+It imports circle and axis-aligned rectangle colliders, generates seeded marble transitions
+inside that fixed collision layout, and trains an action- and geometry-conditioned predictor.
+The scene export contract and workflow are in
+[City of the Eye Training](docs/CITY_OF_THE_EYE_TRAINING.md).
+
+```bash
+python -m pip install -e '.[city-training]'
+marble-city-generate --scene city_of_the_eye.scene.json --out data/city.jsonl --episodes 1000 --steps 200
+marble-city-pretrain --data data/city.jsonl --out checkpoints/city-of-the-eye --epochs 30
+```
+
+This is a 2D ground-plane collision adapter, not full 3D mesh physics. The checked-in scene
+file is only a template; no real City of the Eye geometry, dataset, or training run is claimed.
+Camera fields are provenance metadata only; the numeric model does not ingest rendered images.
+
 ## Domain LLM direction
 
 This repository currently trains a numeric marble-dynamics predictor, not a language model.
